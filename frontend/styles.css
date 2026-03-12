@@ -203,3 +203,39 @@ body {
   }
 }
 
+/* Overrides to ensure good contrast on dark background */
+:root {
+  color-scheme: dark;
+  --bg: #050816;
+  --bg-elevated: #0f172a;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.15);
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+  --error: #f97373;
+}
+
+.form input[type="date"] {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+  border-radius: 0.75rem;
+  border: 1px solid var(--accent);
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+  min-width: 180px;
+}
+
+.form input[type="date"]:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.form input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+.form button {
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: #f9fafb;
+}
+
