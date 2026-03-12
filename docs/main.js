@@ -37,10 +37,10 @@ form.addEventListener("submit", async (event) => {
       response = await fetch(url.toString());
     } else {
       // Modo produção (GitHub Pages): chama diretamente a API pública da NASA
-      // usando a DEMO_KEY (limitada, mas suficiente para testes).
+      // usando a sua chave pessoal (evita limites da DEMO_KEY).
       const url = new URL("https://api.nasa.gov/planetary/apod");
       url.searchParams.set("date", value);
-      url.searchParams.set("api_key", "DEMO_KEY");
+      url.searchParams.set("api_key", "UInctVnezBiMvPRMSna10rX8Icgn2bOfuQuTsQ");
       response = await fetch(url.toString());
     }
 
