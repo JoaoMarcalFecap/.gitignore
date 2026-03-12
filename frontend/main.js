@@ -1,5 +1,3 @@
-const API_BASE_URL = "http://127.0.0.1:8000";
-
 const form = document.getElementById("birthdate-form");
 const dateInput = document.getElementById("birthdate");
 const messageBox = document.getElementById("message");
@@ -26,10 +24,25 @@ form.addEventListener("submit", async (event) => {
   resultSection.classList.add("hidden");
 
   try {
-    const url = new URL("/api/apod", API_BASE_URL);
-    url.searchParams.set("date_of_birth", value);
+    const isLocalhost =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
 
-    const response = await fetch(url.toString());
+    let response;
+
+    if (isLocalhost) {
+      // Modo desenvolvimento: usa o backend local em FastAPI
+      const url = new URL("http://127.0.0.1:8000/api/apod");
+      url.searchParams.set("date_of_birth", value);
+      response = await fetch(url.toString());
+    } else {
+      // Modo produção (GitHub Pages): chama diretamente a API pública da NASA
+      // usando a DEMO_KEY (limitada, mas suficiente para testes).
+      const url = new URL("https://api.nasa.gov/planetary/apod");
+      url.searchParams.set("date", value);
+      url.searchParams.set("api_key", "DEMO_KEY");
+      response = await fetch(url.toString());
+    }
 
     if (!response.ok) {
       const errorBody = await response.json().catch(() => null);

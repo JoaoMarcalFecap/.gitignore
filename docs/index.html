@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Minha Imagem da NASA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1>Qual era o céu no dia em que você nasceu?</h1>
+        <p class="subtitle">
+          Digite sua data de nascimento e veja a
+          <strong>Imagem Astronômica do Dia (APOD)</strong> da NASA.
+        </p>
+      </header>
+
+      <main class="content">
+        <section class="card">
+          <form id="birthdate-form" class="form">
+            <label for="birthdate">Data de nascimento</label>
+            <input
+              id="birthdate"
+              name="birthdate"
+              type="date"
+              max=""
+              required
+            />
+            <button type="submit">Ver imagem da NASA</button>
+          </form>
+
+          <div id="message" class="message hidden"></div>
+
+          <section id="result" class="result hidden">
+            <h2 id="apod-title"></h2>
+            <p id="apod-date" class="apod-date"></p>
+            <div id="media-container" class="media-container"></div>
+            <p id="apod-explanation" class="apod-explanation"></p>
+          </section>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>
+          Dados fornecidos pela API
+          <a href="https://api.nasa.gov/" target="_blank" rel="noreferrer">
+            NASA Open APIs
+          </a>
+          .
+        </p>
+      </footer>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+  </html>
+
